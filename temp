@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Components</title>
+
+    <style>
+      /* ─────────────────────────────────────────────
+   SHARED RESET
+───────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #0e0e0e;
+        color: #f0ece3;
+        font-family: "Georgia", serif;
+      }
+
+      /* ═══════════════════════════════════════════
+   COMPONENT 1 — ADAPTIVE MEDIA CAROUSEL
+   Drop in anywhere. Edit MEDIA_ITEMS JSON only.
+═══════════════════════════════════════════ */
+    </style>
+  </head>
+  <body>
+    <!-- ════════════════════════════════════════
+  DEMO PAGE WRAPPER — remove for production
+════════════════════════════════════════ -->
+    <div style="max-width: 960px; margin: 0 auto; padding: 48px 24px">
+      <p
+        style="
+          font-family: Georgia, serif;
+          font-size: 1.05rem;
+          line-height: 1.8;
+          color: #b0aa9e;
+          margin-bottom: 0;
+        "
+      >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+        veniam, quis nostrud exercitation ullamco laboris.
+      </p>
+    </div>
+
+    <!-- ════════════════════════════════════════
+  COMPONENT 1: MEDIA CAROUSEL
+  ▸ Edit only MEDIA_ITEMS below
+  ▸ Supports any aspect ratio: portrait, square, landscape, vertical video
+  ▸ type: "image" | "video"
+════════════════════════════════════════ -->
+
+    <script></script>
+
+    <script></script>
+  </body>
+</html>

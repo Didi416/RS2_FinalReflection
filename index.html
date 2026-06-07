@@ -1,0 +1,2022 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Final Report & Reflection C.I.P.H.E.R.</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kavivanar&family=Poppins:ital,wght@0,300;0,400;0,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/carousel.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>
+      hljs.highlightAll();
+    </script>
+  </head>
+  <body>
+    <video autoplay muted loop id="myVideo">
+      <source src="media/videos/HeroBackgroundVideo.mp4" type="video/mp4" />
+    </video>
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Final Report & Reflection</h1>
+        <h1>C.I.P.H.E.R.</h1>
+        <p>Dyandra Prins - Robotics Studio 2</p>
+      </div>
+      <div class="scroll-indicator" onclick="scrollToContent()">
+        <div style="font-size: 2rem">↓</div>
+        <div>Scroll to Read</div>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="content-section" id="introduction">
+        <!-- <div class="section-number">1</div> -->
+        <h2 class="section-title">Introduction: The C.I.P.H.E.R Project</h2>
+        <p>
+          A VR escape room experience powered by a UR3e collaborative robot arm,
+          built in Unity and controlled through a Meta Quest headset. Players
+          solve physical puzzles inside a virtual world - with every action
+          triggering real-world robot responses.
+        </p>
+        <div class="mc-wrap">
+          <div class="mc">
+            <div class="mc-track-outer" id="mcTrackOuter">
+              <div
+                class="mc-track"
+                id="mcTrack"
+                role="list"
+                aria-label="Media carousel"
+              ></div>
+            </div>
+            <div class="mc-counter" id="mcCounter">1 / 1</div>
+            <button class="mc-btn prev" id="mcPrev" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button class="mc-btn next" id="mcNext" aria-label="Next slide">
+              <svg viewBox="0 0 24 24">
+                <polyline points="9 6 15 12 9 18" />
+              </svg>
+            </button>
+            <div class="mc-dots" id="mcDots" role="tablist"></div>
+            <div class="mc-thumbs" id="mcThumbs"></div>
+            <p class="mc-hint">
+              ← → arrow keys &nbsp;·&nbsp; scroll &nbsp;·&nbsp; swipe
+            </p>
+          </div>
+        </div>
+        <p>Click on the buttons below to view full Sprint Artefacts:</p>
+        <div class="stapled_sprints">
+          <a href="media/docs/RS2_Contract_Full.pdf" target="_blank"
+            ><button>
+              <strong>Sprint 1:</strong> Full Learning Contract (PDF)
+            </button></a
+          >
+          <a href="https://canva.link/ywr9p2oonekyex8" target="_blank">
+            <button>
+              <strong>Sprint 2:</strong> Subsystem Progress Presentation (Slide
+              Deck)
+            </button>
+          </a>
+          <a href="https://www.youtube.com/watch?v=Q35IFA2IzRI" target="_blank">
+            <button>
+              <strong>Sprint 3:</strong> Progress Demo Video (YouTube)
+            </button>
+          </a>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)"
+            target="_blank"
+          >
+            <button>
+              <strong>Sprint 4:</strong> Technical Documentation (Wiki Page)
+            </button>
+          </a>
+        </div>
+      </section>
+
+      <section class="content-section" id="overview">
+        <!-- <div class="section-number">2</div> -->
+        <details>
+          <summary>
+            <h2 class="section-title">
+              Project Overview and Learning Contract
+            </h2>
+          </summary>
+          <p>
+            Escape rooms are interactive experiences that require players to
+            solve puzzles and manipulate objects to make progress and gather
+            information to escape the room. By integrating the concept into an
+            XR teleoperation project, we can explore how real-time human
+            interaction can be used and applied to a collaborative robot.
+          </p>
+          <p>
+            Our proposed solution to this is to integrate an virtual reality
+            system that combines a virtual escape room environment with a
+            physical UR3e robot executing the user's actions onto a real-world
+            puzzle.
+          </p>
+          <p><strong>This system synchronises:</strong></p>
+          <ul>
+            <li>A virtual escape room environment (XR interface)</li>
+            <li>A physical puzzle workspace</li>
+            <li>A collaborative robot - the UR3e cobot</li>
+          </ul>
+          <p><strong>The system architecture will include:</strong></p>
+          <ol>
+            <li>
+              A VR escape-room environment/overlay where users receive clues and
+              select interactions additional to the real-world environment.
+            </li>
+            <li>
+              A UR3e robotic manipulator that executes physical puzzle actions
+              (e.g., moving keys, rotating locks, pressing buttons).
+            </li>
+            <li>
+              A real-time communication framework enabling bidirectional data
+              transfer.
+            </li>
+            <li>
+              Sensor and vision feedback to maintain state synchronisation.
+            </li>
+          </ol>
+          <p>
+            <strong
+              >Key challenges we anticipated from the beginning
+              included:</strong
+            >
+          </p>
+          <ul>
+            <li>Steep learning curve with Unity/VR setup</li>
+            <li>
+              Delays when synchronising the virtual environment, puzzle
+              workspace, UR3e cobot and information received from the sensors
+            </li>
+            <li>Mapping/matching the XR controller inputs to the UR3e's DOF</li>
+            <li>
+              Calibration issues when aligning the robot base frame, XR
+              coordinate frame, physical workspace frame and camera frame
+            </li>
+            <li>Safe motion planning with obstacle avoidance</li>
+            <li>
+              Designing an intuitive yet engaging user interaction with the
+              escape room puzzles
+            </li>
+          </ul>
+          <h3>Project Aim</h3>
+          <p>
+            To design and develop an integrated digital twin system where a user
+            interacts with a virtual escape-room environment in VR and a cobot
+            (UR3e) that physically executes actions in a real-world puzzle game
+            based on the user's virtual decisions. The project aims to explore
+            real-time human-robot interaction, system integration and immersive
+            experience design by bridging digital simulation with physical
+            robotic execution.
+          </p>
+
+          <h3>System Architecture Diagrams</h3>
+          <p>
+            The initial integration plan can be seen in the following image, as
+            a top-level overview of how we envisioned the full system coming
+            together. Subsystem 4's Advanced Capabilities are highlighted (with
+            some overlap into the Subsystem 2, Motion and Planning). As can be
+            seen, my subsystem 4 was the integration layer between majority of
+            the other subsystems, pulling together parts of them to form the
+            whole system picture. For note, the AI Capabilities (Assistive
+            Control) aspect was removed in later iterations of the system, as it
+            was deemed past the scope of our capabilities when considering our
+            timeframe and knowledge.
+          </p>
+          <img src="media/images/OGSystemArchitecture.png" alt="" />
+          <p>
+            This was further updated later in the project to reflect design
+            changes within the subsystems and full system:
+          </p>
+          <img src="media/images/UpdatedArchitecture.png" alt="" />
+          <p>
+            A more detailed System Integration Plan can be seen here, showing
+            how each subsystem interacts within itself and then with the other
+            subsystems. Red is User Interaction/Execution, Green is
+            Motion/Planning, Yellow is Perception, and Blue is the Advanced
+            Capabilities, pulling everything together.
+          </p>
+          <img src="media/images/IntegrationDetail.png" alt="" />
+          <h3>Learning Contract for Full System</h3>
+          <p>
+            UR3e robot is set up in the real world with an interactive puzzle
+            board. Once the user puts on the VR headset, they will see a
+            digitial twin of the robot and a virtual world with additional
+            clues/information that will be used to solve the puzzles. The user
+            can alternate between (1) interacting with the objects in the VR
+            world and (2) controlling the robot arm to complete the puzzle(s).
+          </p>
+          <details>
+            <summary>View Full System Evaluation</summary>
+            <table>
+              <thead>
+                <tr>
+                  <th
+                    colspan="3"
+                    style="background-color: #f2f2f2; padding: 10px"
+                  >
+                    Full System Evaluation Criteria
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pass</td>
+                  <td>
+                    <ul>
+                      <li>Launch the XR application/environment</li>
+                      <li>
+                        The robot powers on and connects to the control system
+                        (stable robot connection)
+                      </li>
+                      <li>
+                        Basic XR input (e.g. controller movement, joystick)
+                        results in robot movement
+                      </li>
+                      <li>
+                        The robot can complete at least one simple interaction:
+                        <ul>
+                          <li>Pressing a button</li>
+                          <li>Moving a block</li>
+                          <li>Rotating a dial or knob</li>
+                        </ul>
+                      </li>
+                      <li>Basic teleoperation control</li>
+                      <li>No unsafe movements & e-stop is accessible</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Credit</td>
+                  <td>
+                    <ul>
+                      <li>
+                        Stable, bi-directional communication between XR
+                        environment and real world
+                      </li>
+                      <li>
+                        Accurate alignment of XR overlay and real-world robot
+                        environment (i.e. Perspex box)
+                      </li>
+                      <li>
+                        User can alternate between (1) teleoperation of the
+                        robot and (2) interactions with virtual puzzles
+                      </li>
+                      <li>
+                        Reliably completes at least 2 different puzzle
+                        interaction types
+                      </li>
+                      <li>
+                        Smooth motion of robot with velocity limiting and no
+                        “jerking” behaviour
+                      </li>
+                      <li>Collision awareness within the environment</li>
+                      <li>Point cloud generation of viable robot movement</li>
+                      <li>
+                        XR environment reflects state of the robot
+                        arm/end-effector
+                      </li>
+                      <li>E-Stop is accessible in emergency</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Distinction</td>
+                  <td>
+                    <ul>
+                      <li>
+                        Real-time visual overlay accurately tracks physical
+                        puzzle board and robot workspace
+                      </li>
+                      <li>
+                        Low-latency teleoperation (no noticeable delay to user)
+                      </li>
+                      <li>
+                        Robot performs multi-step puzzle sequences (e.g., press
+                        → rotate → move object)
+                      </li>
+                      <li>
+                        Obstacle avoidance or safety constraints implemented in
+                        motion planning
+                      </li>
+                      <li>
+                        Basic error handling:
+                        <ul>
+                          <li>Detects unreachable poses</li>
+                          <li>Detects misalignment</li>
+                        </ul>
+                      </li>
+                      <li>Provides user feedback in XR</li>
+                      <li>
+                        Clear/intuitive mode switching between:
+                        <ul>
+                          <li>Virtual interaction mode</li>
+                          <li>Robot control mode</li>
+                        </ul>
+                      </li>
+                      <li>
+                        Demonstrates repeatability of puzzle task (≥3 successful
+                        runs)
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td>High Distinction</td>
+                  <td>
+                    <ul>
+                      <li>
+                        Highly accurate digital twin alignment (minimal visual
+                        offset between VR overlay and physical environment)
+                      </li>
+                      <li>
+                        Smooth trajectory generation with velocity profiling and
+                        trajectory smoothing
+                      </li>
+                      <li>
+                        Real-time robot state mirrored in XR (joint positions,
+                        end-effector pose, task state)
+                      </li>
+                      <li>
+                        Dynamic obstacle avoidance within the Perspex enclosure
+                      </li>
+                      <li>
+                        Context-aware assistance in XR (e.g., highlights valid
+                        targets when in robot mode)
+                      </li>
+                      <li>
+                        Intelligent control constraints:
+                        <ul>
+                          <li>Automatic orientation correction</li>
+                          <li>Soft limits</li>
+                          <li>Workspace constraints</li>
+                        </ul>
+                      </li>
+                      <li>
+                        Multi-puzzle workflow implemented (logical puzzle
+                        progression)
+                      </li>
+                      <li>
+                        System remains stable under moderate user input
+                        variability
+                      </li>
+                      <li>
+                        Clean user experience with intuitive interaction design
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Perfect</td>
+                  <td>
+                    <ul>
+                      <li>
+                        Fully synchronised digital twin with continuous
+                        physical-to-virtual feedback loop
+                      </li>
+                      <li>
+                        Near real-time response with imperceptible latency
+                      </li>
+                      <li>
+                        Adaptive motion planning:
+                        <ul>
+                          <li>Predictive collision avoidance</li>
+                          <li>Adaptive trajectory re-planning</li>
+                        </ul>
+                      </li>
+                      <li>
+                        Advanced user interaction:
+                        <ul>
+                          <li>Shared autonomy (robot assists user input)</li>
+                          <li>Intelligent grasp correction</li>
+                          <li>Semi-autonomous puzzle execution sequences</li>
+                        </ul>
+                      </li>
+                      <li>
+                        Robust perception integration:
+                        <ul>
+                          <li>
+                            System detects puzzle state changes automatically
+                          </li>
+                          <li>
+                            XR overlay updates dynamically based on real-world
+                            state
+                          </li>
+                        </ul>
+                      </li>
+                      <li>
+                        Fault tolerance:
+                        <ul>
+                          <li>Recovers gracefully from minor errors</li>
+                          <li>Provides guided recovery instructions in XR</li>
+                        </ul>
+                      </li>
+                      <li>
+                        Professional-grade safety implementation:
+                        <ul>
+                          <li>Dynamic safety zones</li>
+                          <li>Verified safe velocities</li>
+                        </ul>
+                      </li>
+                      <li>
+                        End-to-end immersive escape-room experience:
+                        <ul>
+                          <li>
+                            The user feels like they are solving a cohesive
+                            XR-robot hybrid puzzle
+                          </li>
+                          <li>
+                            Demonstration-ready polish suitable for showcase or
+                            industry presentation
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+          <br />
+          <p>
+            My focus for this project was Subsystem 4, Advanced Capabilities.
+            This subsystem integrates:
+          </p>
+          <ul>
+            <li>XR teleoperation (user → robot control)</li>
+            <li>VR digital representation (robot state mirroring)</li>
+            <li>Puzzle logic (rule-based state machine)</li>
+            <li>Execution pipeline for completing puzzle runs</li>
+          </ul>
+          <p>
+            It enables users to interact with the robot through the VR
+            environment while coordinating puzzle progression and system
+            behaviour.
+          </p>
+          <p>
+            It acts as a bridging interaction and control layer between the
+            user, robot (real and virtual), and the puzzle system, translating
+            XR user inputs into robot actions via ROS communication and
+            maintains a digital twin by mirroring UR3e joint states in VR. It
+            also manages the puzzle progression through a rule-based state
+            machine and overall orchestrates the end-to-end interaction: user
+            input → robot execution. This subsystem builds on the Integration &
+            Execution Layer (Subsystem 3), sharing control and communication
+            dependencies, and provides the foundation for future integration
+            with other systems.
+          </p>
+          <h3>Learning Contract for Subsystem 4: Advanced Capabilities</h3>
+          <p>
+            Below is the specific learning contract for my Subsystem 4: Advanced
+            Capabilities, where I focused on the XR Teleoperation through a
+            ROS-TCP Communication Bridge as well as the physical puzzle board.
+          </p>
+          <details>
+            <summary>View Subsystem 4 Evaluation</summary>
+            <table>
+              <thead>
+                <tr>
+                  <th
+                    colspan="3"
+                    style="background-color: #f2f2f2; padding: 10px"
+                  >
+                    Subsystem 4: Advanced Capabilities Criteria
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr width="15%">
+                  <td>Pass</td>
+                  <td>
+                    <ul>
+                      <li>
+                        XR teleoperation controls robot with ≤ 1 sec
+                        input-to-motion delay
+                      </li>
+                      <li>
+                        VR environment mirrors UR3e joint states only (no
+                        puzzle-state updates)
+                      </li>
+                      <li>
+                        Puzzle logic implemented using fixed rule-based state
+                        machine
+                      </li>
+                      <li>
+                        Same puzzle configuration used for ≥ 3 consecutive runs
+                      </li>
+                      <li>
+                        System completes 1 full puzzle run without crash or
+                        unsafe motion
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Credit</td>
+                  <td>
+                    <ul>
+                      <li>
+                        End-effector pose mirrored in XR with ≤ 5 cm positional
+                        error and ≤ 5° orientation error after calibration
+                      </li>
+                      <li>
+                        Manual/assisted control mode switching functional and
+                        demonstrated ≥ 3 times during test
+                      </li>
+                      <li>
+                        AI validation detects ≥ 90% of correct/incorrect user
+                        actions
+                      </li>
+                      <li>Unique seed generated each run and logged</li>
+                      <li>
+                        At least 1 puzzle parameter varies per seed (e.g. dial
+                        angle, required block, button order)
+                      </li>
+                      <li>
+                        Same seed reproduces identical puzzle configuration when
+                        re-run (manually control set seed)
+                      </li>
+                      <li>
+                        System completes ≥ 3 consecutive seeded runs without
+                        failure
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Distinction</td>
+                  <td>
+                    <ul>
+                      <li>
+                        Bi-directional digital twin: physical puzzle state
+                        changes reflected in XR within ≤ 500 ms
+                      </li>
+                      <li>
+                        Shared autonomy constrains unsafe commands (prevents ≥
+                        95% of workspace violations during testing, related to
+                        collision detection and boundary setting)
+                      </li>
+                      <li>
+                        AI enforces puzzle progression logic (cannot skip
+                        required steps)
+                      </li>
+                      <li>
+                        Seed controls:
+                        <ul>
+                          <li>Puzzle sequence order</li>
+                          <li>At least 2 varying parameters per run</li>
+                        </ul>
+                      </li>
+                      <li>
+                        Logical dependency validation ensures 100% of generated
+                        runs are solvable (verified across ≥ 6 seeds)
+                      </li>
+                      <li>
+                        System completes ≥ 5 multi-step seeded runs
+                        consecutively without crash
+                      </li>
+                      <li>System detects unsafe user control and overrides</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td>High Distinction</td>
+                  <td>
+                    <ul>
+                      <li>
+                        Teleoperation precision maintained within ≤ 1 cm
+                        positioning error under assisted mode
+                      </li>
+                      <li>
+                        Advanced HRI implemented (at least one of):
+                        <ul>
+                          <li>
+                            Gesture-based control (joystick slider maze control)
+                          </li>
+                          <li>Semi-autonomous subtask completion</li>
+                        </ul>
+                      </li>
+                      <li>
+                        System demonstrates performance adaptation across ≥ 3
+                        runs
+                      </li>
+                      <li>
+                        Puzzle board is prototyped and can complete a successful
+                        puzzle run
+                      </li>
+                      <li>
+                        Puzzle board communicates over ROS to Unity/VR world and
+                        status updates are synchronised over the digital twin
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="row-PF">
+                  <td>Perfect</td>
+                  <td>
+                    <ul>
+                      <li>
+                        End-to-end latency (XR input → robot motion → XR
+                        feedback) ≤ 150 ms under normal load
+                      </li>
+                      <li>
+                        System validated across ≥ 10 different seeds with 100%
+                        solvability and no unsafe execution
+                      </li>
+                      <li>
+                        System operates continuously for ≥ 10 minutes without
+                        crash, desynchronisation, or unsafe behaviour
+                      </li>
+                      <li>
+                        Time-based hints to aid user experience:
+                        <ul>
+                          <li>
+                            If no progress in <em>n</em> minutes, send a prompt
+                            to solve the puzzle or head to a specific room
+                          </li>
+                          <li>
+                            Keep track of player movements and interactions
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+        </details>
+      </section>
+      <section class="content-section" id="design-iterations">
+        <details>
+          <summary>
+            <h2 class="section-title">Design Iterations</h2>
+          </summary>
+          <h3>Developing XR Teleoperation of UR3e from Unity</h3>
+          <div class="design_iterations">
+            <p>
+              The development of robot control within Unity began with exploring
+              Unity's built-in ArticulationsDemo project files, which provided a
+              foundation for understanding robot kinematics and controlling
+              individual joint states from within Unity. This initial stage was
+              valuable for learning how articulated robotic systems could be
+              represented and manipulated within the Unity environment. However,
+              there were limitations with the digital twin robot they were
+              using, particularly with the gripper attachment being incorrect,
+              not the RG2 which we were using on the real robot. To achieve a
+              more accurate representation of the physical system, I was
+              required to use the URDF Importer Unity package and robot models
+              from a combined UR3e-RG2 robot repository, allowing the UR3e robot
+              and RG2 gripper to be imported into Unity with correct geometry
+              and joint definitions.
+            </p>
+            <video autoplay muted loop id="myVideo2">
+              <source src="media/videos/OldVR_Robot.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="design_iterations">
+            <video autoplay muted loop id="myVideo3">
+              <source
+                src="media/videos/VR_RealRobot_Block_2.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <p>
+              Once a functional digital representation was established,
+              development progressed from controlling a simulated robot in URSim
+              to communicating with and operating the physical UR3e robot. This
+              introduced new challenges related to communication,
+              synchronization, and safety that were not present in simulation.
+              The control interface also evolved significantly throughout the
+              project. Early testing relied on simple keyboard-based
+              teleoperation to validate robot motion and system functionality.
+              As the XR environment evolved, control was gradually integrated
+              into the VR experience, enabling users to interact with the robot
+              through immersive controllers and creating a more intuitive
+              connection between the virtual and physical systems.
+            </p>
+          </div>
+
+          <h3>Evolution of the Physical Puzzle Board</h3>
+          <div class="design_iterations">
+            <p>
+              The physical puzzle board underwent a couple iterations throughout
+              the project as the team refined both the user experience and the
+              technical feasibility of implementation. Early concepts included
+              basic sketches and rough CAD drawings to start the design process,
+              while I explored a variety of puzzle mechanisms and interactions
+              that could be incorporated into the escape-room experience. These
+              early designs helped establish the overall direction of the
+              project while identifying practical constraints related to
+              manufacturing, sensing, and robot interaction.
+            </p>
+            <img
+              src="media/images/OldPuzzleBoard.png"
+              alt="Old Puzzle Board concept"
+            />
+          </div>
+
+          <div class="design_iterations">
+            <img src="media/images/PuzzleBoard2.jpg" alt="Puzzle Board" />
+            <div class="internal_flow">
+              <p>
+                As the project progressed, the design shifted towards
+                incorporating existing Arduino hardware modules where possible,
+                including a button matrix, LED matrix, RFID reader, Joystick and
+                Alphanumeric Display. This approach reduced development
+                complexity and I was able to leverage existing software
+                libraries, allowing more time to focus on system integration
+                andother troubleshooting. Some puzzle concepts were modified
+                during this process, including replacing the original slider
+                puzzle with a joystick-based interaction that was used to
+                navigate an LED matrix maze.
+              </p>
+              <p>
+                Additional elements such as an RFID-based unlocking mechanism
+                were incorporated to provide a clear final objective and improve
+                puzzle progression. Throughout the design process, multiple
+                physical prototypes and CAD models were created to evaluate
+                layouts, test usability, and ensure compatibility with the
+                physical robot movements/limitations.
+              </p>
+              <p>
+                The STLs/printing files can be found on the GitHub repository
+                <a
+                  href="https://github.com/Didi416/RoboticsStudio2_XRProject/tree/main/data/PuzzlePrinting"
+                  >here</a
+                >.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section class="content-section" id="subsystem-testing">
+        <details>
+          <summary>
+            <h2 class="section-title">Subsystem Test Plan and Test Results</h2>
+          </summary>
+          <h3>Test Plan 1: XR Teleoperation</h3>
+          <table>
+            <thead>
+              <tr>
+                <th
+                  colspan="2"
+                  style="background-color: #f2f2f2; padding: 10px"
+                >
+                  Isolated Test Plan for XR Teleoperation
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Requirement</td>
+                <td>
+                  XR teleoperation controls the robot with ≤ 1 second
+                  input-to-motion delay and URSim mirrors Unity robot
+                </td>
+              </tr>
+              <tr>
+                <td>Assumptions</td>
+                <td>
+                  <ul>
+                    <li>XR system (Unity) is connected to ROS 2 bridge</li>
+                    <li>Robot driver is running and stable</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>Procedure</td>
+                <td>
+                  <ol>
+                    <li>Launch:</li>
+                    <ul>
+                      <li>XR world (Unity)</li>
+                      <li>ROS 2 Node(s) + robot driver</li>
+                    </ul>
+                    <li>Enable teleoperation mode</li>
+                    <li>
+                      Apply an input (e.g., joystick step or button-triggered
+                      motion or joint states)
+                    </li>
+                    <li>Record:</li>
+                    <ul>
+                      <li>Time of XR input (Unity timestamp/log)</li>
+                      <li>
+                        Time that both robots begin motion (via /joint_states
+                        change and/or visual observation)
+                      </li>
+                    </ul>
+                    <li>
+                      Repeat for 10 trials across different joints/motions
+                      through unit tests with ROS2
+                    </li>
+                  </ol>
+                </td>
+              </tr>
+              <tr>
+                <td>Pass</td>
+                <td>Pass if all measured delays ≤ 1 second</td>
+              </tr>
+              <tr>
+                <td>Fail</td>
+                <td>Fail if any delay exceeds 1 second</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4>Evidence</h4>
+          <p>
+            The evidence of this test plans includes the visual evidence of the
+            XR-ROS bridge working in Simulation and using keyboard teleop or
+            hard-coded joint state values.
+          </p>
+          <div class="flex_media">
+            <video autoplay muted loop id="keyboard_sim" style="width: 500px">
+              <source src="media/videos/OldVR_Robot.mp4" type="video/mp4" />
+            </video>
+            <video autoplay muted loop id="myVideo3" style="width: 500px">
+              <source
+                src="media/videos/JointStates_Hardcoded.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+          <h3>Test Plan 2: Puzzle Logic</h3>
+          <table>
+            <thead>
+              <tr>
+                <th
+                  colspan="2"
+                  style="background-color: #f2f2f2; padding: 10px"
+                >
+                  Isolated Test Plan for Puzzle Board Logic
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Requirement</td>
+                <td>
+                  Puzzle logic is implemented using a fixed rule-based state
+                  machine, seeds enable randomised solutions
+                </td>
+              </tr>
+              <tr>
+                <td>Assumptions</td>
+                <td>
+                  <ul>
+                    <li>Puzzle logic node exists (state machine)</li>
+                    <li>Input events from XR are correctly received</li>
+                    <li>
+                      Arduino puzzle board is assembled correctly and
+                      operational
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>Procedure</td>
+                <td>
+                  <ol>
+                    <li>Load puzzle sketch onto Arduino</li>
+                    <li>
+                      Apply an input (e.g., joystick movement, button press)
+                    </li>
+                    <li>Observe:</li>
+                    <ul>
+                      <li>
+                        State transitions in puzzle logic (debug outputs and
+                        visual indicators through CLI/simulation)
+                      </li>
+                      <li>
+                        Correct enforcement of rules (e.g., order, conditions)
+                      </li>
+                    </ul>
+                    <li>Log</li>
+                    <ul>
+                      <li>
+                        State transitions (e.g., via ROS logs or debug outputs)
+                      </li>
+                    </ul>
+                  </ol>
+                </td>
+              </tr>
+              <tr>
+                <td>Pass</td>
+                <td>
+                  <p>Pass if:</p>
+                  <ul>
+                    <li>
+                      Puzzle progresses strictly according to predefined rules
+                    </li>
+                    <li>
+                      Puzzles give correct results and ultimately lead to
+                      completing the game.
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>Fail</td>
+                <td>
+                  <p>Fail if:</p>
+                  <ul>
+                    <li>State machine behaves inconsistently</li>
+                    <li>Steps can be skipped or bypassed</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h4 style="margin-top: 10px">Evidence</h4>
+          <p>
+            The evidence of this test plans includes the visual evidence of
+            manual testing, without the robot, just me moving the joystick and
+            pressing buttons to test the output was correct, as well as some
+            output debug logs in terminal (not synced, they are from two
+            different test runs).
+          </p>
+          <div class="flex_media">
+            <video autoplay muted loop id="keyboard_sim" style="width: 600px">
+              <source
+                src="media/videos/PuzzleBoardOutputLogs.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <video autoplay muted loop id="myVideo3">
+              <source
+                src="media/videos/TestingPuzzleBoard.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+        </details>
+      </section>
+      <section class="content-section" id="integration-testing">
+        <details>
+          <summary>
+            <h2 class="section-title">
+              Integration Test Plan and Test Results
+            </h2>
+          </summary>
+          <h3>Test Plan 1: XR-to-Robot Teleoperation</h3>
+          <table>
+            <thead>
+              <tr>
+                <th
+                  colspan="2"
+                  style="background-color: #f2f2f2; padding: 10px"
+                >
+                  Integration Test Plan for XR Teleoperation
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>What is being tested</td>
+                <td>End-to-end control from XR input to robot motion</td>
+              </tr>
+              <tr>
+                <td>Subsystems involved</td>
+                <td>
+                  <div>
+                    Subsystem 2 — Motion Planning: Brought control theory,
+                    topics and controllers to subscribe and publish to
+                  </div>
+                  <div>
+                    Subsystem 3 — Interaction & Execution: Designed the VR
+                    environment for digital twin and user controls
+                  </div>
+                  <div>
+                    Subsystem 4 — XR Capabilities: Interfacing scripts and ROS
+                    setup to communicate between VR and real robot
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Procedure</td>
+                <td>
+                  <ul>
+                    <li>Launch XR environment</li>
+                    <li>Move controller / joystick to send motion commands</li>
+                    <li>Observe robot response</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>Expected behaviour</td>
+                <td>
+                  XR inputs are translated into smooth, real-time robot motion
+                </td>
+              </tr>
+              <tr>
+                <td>Success criteria</td>
+                <td>
+                  <ul>
+                    <li>
+                      Robot follows input direction accurately (XYZ / RPY)
+                    </li>
+                    <li>Motion is smooth and stable — no jitter or delay</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>Evidence</td>
+                <td>
+                  <ul>
+                    <li><strong>Visual:</strong> robot mirrors XR movement</li>
+                    <li>
+                      <strong>Logs:</strong> command messages and joint states
+                      updating
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h4 style="margin-top: 10px">Evidence</h4>
+          <p>
+            The evidence of this test plans included the progressive development
+            of this aspect of Subsystem 4 from Keyboard teleoperation on
+            URSim/real robot to full end-to-end integration between the VR world
+            in the headset and real robot.
+          </p>
+          <div class="flex_media">
+            <video autoplay muted loop id="keyboard_teleop">
+              <source
+                src="media/videos/KeyboardTeleopRW_XYZRPY.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <video autoplay muted loop id="myVideo3">
+              <source
+                src="media/videos/RealRobot_Teleop1.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+        </details>
+      </section>
+      <section class="content-section" id="technical-documentation">
+        <details>
+          <summary>
+            <h2 class="section-title">
+              Final Design and Technical Documentation
+            </h2>
+          </summary>
+          <h3>Final Puzzle Board Design and Testing</h3>
+          <p>
+            Evidence of the final Puzzle Board Design, including a schematics
+            diagram, and testing video:
+          </p>
+          <div class="flex_media">
+            <div>
+              <img
+                src="media/images/FinalPuzzleBoard.jpg"
+                alt="Final puzzle board"
+              />
+            </div>
+            <div>
+              <img
+                src="media/images/RS2_PuzzleBoard_Schematics.png"
+                alt="Puzzle board schematics"
+              />
+            </div>
+            <div>
+              <video autoplay muted loop id="myVideo3">
+                <source
+                  src="media/videos/TestingPuzzleBoard.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+          </div>
+          <h3>Final UR3 Robot Teleoperation</h3>
+          <p>
+            Shown here is the final demo combining VR headset (XR) and the real
+            UR3e, another video showing the URDF of a UR3e within a Unity
+            environment, as well as as another video showing interaction with
+            the puzzle board:
+          </p>
+          <div class="flex_media">
+            <div>
+              <video autoplay muted loop id="myVideo4">
+                <source src="media/videos/FinalDemoVid.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="internal_flow">
+              <div>
+                <video autoplay muted loop id="myVideo4">
+                  <source
+                    src="media/videos/FullStack_RS2_Sim_version.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <div>
+                <img src="media/images/TestRun_RealRobot_PuzzleBoard_1.gif" />
+              </div>
+            </div>
+          </div>
+          <h3>Technical Documentation</h3>
+          <p>
+            The team decided to put all our technical documentation for the full
+            system and our individual subsystems onto the GitHub Wiki page built
+            into our GitHub repository. You can view the pages here:
+          </p>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/wiki"
+            target="_blank"
+          >
+            <p><strong>Wiki Home Page (Full System)</strong></p>
+          </a>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Subsystem-4:-Advance-Capabilities-(XR-ROS)"
+            target="_blank"
+          >
+            <p>
+              <strong>Subsystem 4 Documentation</strong>
+            </p>
+          </a>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/wiki/Puzzle-Board-Schematics-Assembly"
+            target="_blank"
+          >
+            <p>
+              <strong>Subsystem 4 Puzzle Board Assembly Instructions</strong>
+            </p>
+          </a>
+        </details>
+      </section>
+      <section class="content-section" id="further-artefacts">
+        <details>
+          <summary>
+            <h2 class="section-title">Further Artefacts</h2>
+          </summary>
+          <h3>GitHub Repository</h3>
+          <p>
+            The C.I.P.H.E.R GitHub repository setup at the start of the project
+            can be found here, along with it's corresponding Wiki Page for the
+            technical documentation of the full system as well as individual
+            subsystems:
+            <a
+              href="https://github.com/Didi416/RoboticsStudio2_XRProject"
+              style="color: #2f5dad"
+              >GitHub Repository</a
+            >.
+          </p>
+          <h3>Code Snippets</h3>
+          <p>
+            Here are some code explanations and snippets regarding the relevant
+            ares of my subsystem. This includes the Unity C# scripts that
+            publish the movement commands to the UR ROS Driver, the
+            corresponding joint state receiving script, as well as the puzzle
+            board pyserial bridge and the Arduino main.cpp file that controls
+            the puzzle board.
+          </p>
+          <h4>XRTwistPublisher.cs</h4>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/blob/main/xr_ros_bridge_subsystem/XR_ROS_Subsystem/Assets/Scripts/XRTwistPublisher.cs"
+            style="color: #2f5dad"
+            >See full file here</a
+          >
+          <p>
+            This script is the Unity-side input handler for robot teleoperation.
+            Each frame, it reads either keyboard input (for simulation) or the
+            right-hand XR controller's tracked position and rotation (for the VR
+            headset), computes the frame-to-frame delta changes, and publishes
+            that as a TwistStamped message to the /servo_node/delta_twist_cmds
+            ROS topic. MoveIt Servo then consumes this directly to drive the
+            robot. A key technical detail handled here is the coordinate frame
+            conversion; Unity uses a left-handed, Y-up system while ROS uses
+            right-handed, Z-up, so all linear and angular velocities are
+            remapped accordingly before publishing. The grip button acts as the
+            activation switch: below a specified grip threshold, a zero twist is
+            published to halt the robot, and the delta is reset so there is no
+            jump when control is re-engaged.
+          </p>
+          <pre><code class="language-csharp">// Unity (left-handed, Y-up) → ROS (right-handed, Z-up)
+Vector3 linROS = new Vector3(linUnity.z, -linUnity.x,  linUnity.y);
+Vector3 angROS = new Vector3(angUnity.z, -angUnity.x,  angUnity.y);
+if (inputMode == InputMode.XRHeadset) {
+    angROS = new Vector3(-angUnity.z, angUnity.x, -angUnity.y);
+    linROS = new Vector3( linUnity.z, -linUnity.x, linUnity.y);
+}</code></pre>
+          <h4>UR3eJointStateReceiver.cs</h4>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/blob/main/xr_ros_bridge_subsystem/XR_ROS_Subsystem/Assets/Scripts/UR3eJointStateReceiver.cs"
+            style="color: #2f5dad"
+            >See full file here</a
+          >
+          <p>
+            This script is responsible for keeping the Unity digital twin
+            synchronised with the physical robot. It subscribes to the
+            /joint_states ROS topic and, each time a message arrives on the ROS
+            callback thread, stores the incoming joint angles into a buffer. On
+            the main Unity physics thread (FixedUpdate), those angles are
+            applied to the six ArticulationBody components representing the arm
+            joints via their xDrive.target property. The gripper is handled
+            separately: because Unity's ArticulationBody physics doesn't support
+            URDF mimic joints natively, the six gripper finger transforms are
+            driven directly via transform.localRotation in Update, using mimic
+            multipliers from the URDF to replicate the finger behaviour. The
+            finger_width value from the joint state message is converted to a
+            finger angle and interpolated across the open/closed range.
+          </p>
+          <pre><code class="language-csharp">//Joint state topic callback
+void OnJointStateReceived(JointStateMsg msg) {
+    lock (_lock) {
+        for (int i = 0; i < msg.name.Length; i++) {
+            if (rosNameToJointIndex.TryGetValue(msg.name[i], out int jointIdx))
+                _pending[jointIdx] = (float)(msg.position[i] * Mathf.Rad2Deg);
+        }
+        _hasData = true;
+    }
+}
+void FixedUpdate() {
+    float[] angles = null;
+    lock (_lock) {
+        if (_hasData) { angles = (float[])_pending.Clone(); _hasData = false; }
+    }
+    if (angles == null) return;
+    for (int i = 0; i < joints.Length; i++) {
+        ArticulationDrive d = joints[i].xDrive;
+        d.target = angles[i];
+        joints[i].xDrive = d;
+    }
+}</code></pre>
+          <h4>arduino_bridge.py</h4>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/blob/main/xr_ros_bridge_subsystem/rs2_xr_puzzle/rs2_xr_puzzle/arduino_bridge.py"
+            style="color: #2f5dad"
+            >See full file here</a
+          >
+          <p>
+            This ROS2 node acts as the bridge between the physical Arduino-based
+            puzzle board and the rest of the ROS network. It opens a serial
+            connection to the Arduino Mega and parses a pipe-delimited ('|')
+            string protocol (J: for joystick, B: for buttons, L: for LED matrix,
+            T: for display text, P: for puzzle solved state, CODE:/MAZE: for
+            seeded puzzle generation data). Each component is parsed into its
+            own ROS message and published on a dedicated topic (joystick as
+            Vector3, buttons as Int32MultiArray, LEDs as UInt8MultiArray, and
+            state/generation data as JSON-encoded String messages). The Unity
+            digital twin subscribes to the /puzzle_board/state topic to keep the
+            VR puzzle representation synchronised with the physical board. The
+            CODE:/MAZE: handler also validates and reconstructs the seeded maze
+            matrix from the Arduino, logging it visually in terminal for
+            debugging.
+          </p>
+          <pre><code class="language-python"># pipe delimiter, serial parser
+pythonparts = data.split('|')
+for part in parts:
+    if   part.startswith('J:'):    self.handle_joystick(part[2:])
+    elif part.startswith('B:'):    self.handle_buttons(part[2:])
+    elif part.startswith('L:'):    self.handle_leds(part[2:])
+    elif part.startswith('T:'):    self.handle_display(part[2:])
+    elif part.startswith('P:'):    self.handle_puzzle_state(part[2:])
+    elif part.startswith('CODE:'): self.handle_puzzle_generation(data)
+self.publish_puzzle_state()</code></pre>
+          <h4>main.cpp (Arduino Firmware)</h4>
+          <a
+            href="https://github.com/Didi416/RoboticsStudio2_XRProject/blob/main/xr_ros_bridge_subsystem/RS2_Puzzle_Board_Node/src/main.cpp"
+            style="color: #2f5dad"
+            >See full file here</a
+          >
+          <p>
+            This is the firmware running on the Arduino Mega that controls the
+            physical puzzle board. On startup, setup() calls generatePuzzles()
+            to seed the randomised puzzle configuration (code, maze layout, egg
+            sequence), and immediately broadcasts that generation data over
+            serial, and then initialises each hardware module. The main loop()
+            runs two timed cycles: a state update broadcast every 100ms
+            (joystick, LED matrix, display text, egg state, puzzle solved flag)
+            and a puzzle generation re-broadcast every 5 seconds to ensure the
+            ROS bridge and Unity digital twin can recover the current puzzle
+            configuration if they connect or reconnect after startup. The
+            joystick switch/button acts as a hardware reset trigger: holding it
+            high wipes and regenerates the puzzle, effectively implementing the
+            seeded run system in hardware. All output is serialised into the
+            pipe-delimited string ('|') protocol that puzzle_board_node.py
+            expects, keeping the two sides of the serial bridge in constant
+            communication.
+          </p>
+          <pre><code class="language-cpp">// preparing pipe delimited string for serial message
+void sendPuzzleGeneration() {
+    String mazeStr = "";
+    for (int row = 0; row < 8; row++) {
+        for (int col = 0; col < 8; col++)
+            mazeStr += generatedMaze[row][col] ? "1" : "0";
+        if (row < 7) mazeStr += ",";
+    }
+    String puzzleGenStr  = "CODE:" + String(generatedCode);
+    puzzleGenStr        += "|MAZE:" + mazeStr;
+    puzzleGenStr        += "|MAZE_END:" + String(mazeEndX) + "," + String(mazeEndY);
+    puzzleGenStr        += "|EGG:"  + getEggSequence();
+    Serial.println(puzzleGenStr);
+}</code></pre>
+        </details>
+      </section>
+      <section class="content-section" id="reflection">
+        <details>
+          <summary>
+            <h2 class="section-title">Reflection</h2>
+          </summary>
+          <h3>
+            SLO-1: Design and Systems Thinking to Analyse a Robotics Problem
+          </h3>
+
+          <p>
+            Taking ownership of Subsystem 4 meant thinking beyond the boundaries
+            of a single node or script. The subsystem sits at the convergence of
+            pretty much every other layer in our system - receiving XR inputs,
+            bridging them through ROS, commanding the Motion and Control
+            subsystem, and synchronising state back into the Unity digital twin.
+            Designing this required me to continuously consider the other
+            subsystems through every stage of the process.
+          </p>
+          <p>
+            The decision to use the ROS-TCP-Connector/Endpoint package for Unity
+            as the communication backbone was the first step towards reliable
+            interfacing and ultimately success. Rather than building a custom
+            socket interface, leveraging Unity Technologies' maintained bridge
+            ensured compatibility with ROS2 message types and reduced
+            integration risk with Subsystems 2 and 3. The trade-off was
+            accepting its constraints, notably the latency effects of all ROS
+            traffic going across one bridge between the VR headset and my ROS
+            machine.
+          </p>
+          <p>
+            The puzzle board initially started off with sketches/concepts to tie
+            into the puzzle clues my team was brainstorming. We had landed on
+            three key components; a keypad input, maze solving/path discovery,
+            and a sorting exercise. As the system developed, I continued looking
+            into validation methods as my primary driving force behind the
+            design of this puzzle board as, without validation of puzzle
+            completion, there was no way to recognise when they were solved
+            successfully. I eventually came to base my design around existing
+            Arduino interfacing modules (button matrix, LED matrix, alphanumeric
+            display, joystick, RGB LED, RFID reader), for less complex
+            programming requirements and time constraints, as well as
+            programmable randomness and validation functions. This decision led
+            to considerations regarding how the robot would interact with the
+            physical board, as the modules were relatively small in comparison
+            to the RG2 gripper. The solution for this was to design gripper
+            attachments for the robot that would enable the robot to more easily
+            interface with the board, making it a more user-friendly experience.
+          </p>
+          <p>
+            At the systems level, the seed-based puzzle randomisation was
+            designed with solvability front of mind. Generating a seed through
+            Arduino's built-in libraries was simple enough, but I needed to be
+            able to pass that information onto the other subsystems in the
+            project. This thought process led me to consider developing a
+            pyserial bridge between the Arduino serial port and a ROS node.
+            Seeing as the rest of the project was all connecting through ROS, it
+            seemed logical that the Arduino information packets would also be
+            included in that design.
+          </p>
+          <h3>SLO-2: Technical Skills Development, Modelling & Evaluation</h3>
+          <p>
+            The core technical contribution was the full XR-to-robot
+            teleoperation pipeline. Development of this began with exploring
+            Unity's articulation tools and establishing an accurate digital twin
+            using the URDF Importer with a combined UR3e-RG2 model, before
+            progressing toward live communication with the physical robot. The
+            control interface evolved significantly from keyboard teleoperation
+            validating basic ROS connectivity, through to immersive VR
+            controller input driving the real UR3e in real time. A notable
+            technical challenge during this process was resolving the coordinate
+            frame mismatch between Unity (left-handed, Y-up) and ROS
+            (right-handed, Z-up), which required explicit frame conversion in
+            the Unity C# publisher scripts.
+          </p>
+          <p>
+            Design development was structured in four key stages rather than
+            attempting end-to-end integration immediately:
+          </p>
+
+          <ol>
+            <li>
+              Keyboard to URSim: verified ROS2 connectivity and TCP bridge
+              between Unity and ROS nodes, tested safety boundary logic and
+              controller switching without hardware risks
+            </li>
+            <li>
+              Keyboard to Real UR3e: characterised hardware latency and
+              confirmed the forward_velocity_controller (not the default
+              forward_position_controller) was required in ur_onrobot_servo.yaml
+              for accurate servoing movements
+            </li>
+            <li>
+              VR Controllers to URSim: integrated XR controllers' tracked pose
+              data, mapped grip-button to enable robot control activation,
+              required reconfiguring Unity scripts to adapt to the Unity vs ROS
+              coordinate frame difference (ROS uses a right-handed, Z-up
+              coordinate system, while Unity uses a left-handed, Y-up coordinate
+              system, so the Unity C# scripts needed to convert the receiving
+              topics to reflect that)
+            </li>
+            <li>
+              VR Controllers to Real UR3e: end-to-end validation under real
+              hardware conditions
+            </li>
+          </ol>
+
+          <p>
+            This staged approach meant each integration risk was isolated. I
+            could correct controller issues in simulation without risking
+            hardware or injury first, enabling more seamless integration.
+          </p>
+          <p>
+            The physical puzzle board similarly evolved through multiple design
+            iterations, moving from early concept sketches toward a
+            hardware-grounded implementation built around existing Arduino
+            modules. This shift reduced development risk and allowed more focus
+            on system integration. Some mechanisms were revised during this
+            process, most notably replacing a slider concept with a
+            joystick-driven LED matrix maze, arriving at a final design that
+            balanced robot reachability, validation reliability, and user
+            experience.
+          </p>
+          <p>
+            The puzzle board firmware implemented the rule-based state machine
+            on the Arduino Mega, with puzzle state published over ROS and
+            subscribed to by the Unity digital twin, satisfying the
+            bi-directional synchronisation requirement. The seeded randomisation
+            system was validated across multiple seeds with 100% solvability
+            confirmed, enforcing the correct puzzle progression dependency
+            between the LED maze and keypad stages. Against the learning
+            contract, the system met the criteria from Pass through to High
+            Distinction, including sub-1-second teleoperation delay, stable
+            bi-directional digital twin synchronisation, physical puzzle board
+            integration with state communication over ROS, and sustained
+            continuous operation exceeding 10 minutes.
+          </p>
+          <p>
+            More detail on my technical contributions can be seen in the
+            <a href="#design-iterations" style="color: #2f5dad">
+              Design Iterations section above
+            </a>
+            with testing results shown in the
+            <a href="#subsystem-testing" style="color: #2f5dad">
+              Subsystem Test Plan
+            </a>
+            and
+            <a href="#integration-testing" style="color: #2f5dad">
+              Integration Test Plan
+            </a>
+            sections. There are also some code snippets under the
+            <a href="#further-artefacts" style="color: #2f5dad"
+              >Further Artefacts</a
+            >
+            section.
+          </p>
+          <h3>SLO-3: Collaboration & Communication</h3>
+          <p>
+            From the beginning of the project, I found myself driving the team,
+            organising team members and driving research into the project. As
+            such, I took on most of the project management tasks, trying to
+            ensure the team was working together effectively and integration
+            aspects of their subsystems were synced to other subsystems. As my
+            subsystem was advanced capabilities, the role extended well beyond
+            writing code/designing the puzzle board. The XR/ROS bridge is the
+            integration point for every other subsystem, which meant proactively
+            communicating interface documents early on. The key interfaces were:
+          </p>
+          <ul>
+            <li>
+              <strong>With Subsystem 2 (Motion & Control):</strong> agreeing on
+              the delta_twist topic format and the controller switching protocol
+              (trajectory ↔ velocity servo) before either side had working code.
+              This was an early objective, where both our systems required
+              looking into the best controller for the system, through research,
+              we landed on using the forward_velocity_controller, to read
+              velocity movements in the XYZRPY coordinate frame.
+            </li>
+            <li>
+              <strong>With Subsystem 3 (Interaction & Execution):</strong>
+              defining the ROS topic naming convention for puzzle state updates
+              so the VR environment team member could build their subscriber
+              without waiting for the Arduino firmware to be complete. This was
+              a later integration component, which was meant to coordinate the
+              Subsystem 3 to subscribe to the Subsystem 4's solution randomiser,
+              however, there were issues in the way that Subsystem3 had setup
+              their listener that unfortunately prevented smooth integration.
+            </li>
+            <li>
+              <strong>With Subsystem 1 (Perception):</strong> coordinating the
+              ArUco marker designs so that the 3D-printed pieces were detectable
+              by the perception pipeline, as well as communicating the overall
+              layout of the physical space the robot had to interact with (i.e.
+              board positioning, gripper attachments, sorting blocks), so that
+              calibration could be achieved.
+            </li>
+          </ul>
+          <p>
+            The GitHub repository was a key aspect in sharing files and being
+            able to see how other subsystems were progressing and was good to
+            have for version control of the full system. The corresponding wiki
+            documentation was also an extremely important exercise in
+            solidifying the integration pathways in between subsystems. Writing
+            comprehensive installation steps not only required understanding of
+            my own subsystem, but also the other subsystems.
+          </p>
+          <img
+            src="media/images/IntegrationWikiPages.png"
+            alt="Integration section on Wiki Page"
+          />
+          <p>
+            Throughout the project, perhaps due to a necessity to understand the
+            full system as a part of my subsystem development, I continuously
+            found myself debugging other subsystems as well and offering other
+            approaches to their interfacing methods. This allowed me to get an
+            even deeper understanding as to how each subsystem worked and how I
+            could adjust my own subsystem to better sync with theirs.
+          </p>
+          <h3>SLO-4: Critical Self, Peer & Team Reflection</h3>
+          <p>
+            The staged integration strategy was one of the best technical
+            decisions made in this subsystem. It meant that I could gradually
+            introduce newer concepts as I progressed, rather than trying to
+            implement all the new concepts I was researching and trying out.
+            When the real robot behaved differently from the simulator,
+            particularly in latency and controller responsiveness, I already
+            knew that the ROS bridge implementation was sound, as I had already
+            got the keyboard teleoperation working in simulation, I just needed
+            to work out the controller reference frames and communication
+            adaptations across IP addresses. Comparatively, in hindsight, the
+            hardware puzzle board assembly could have started earlier in the
+            semester. The dependency on 3D printing and component sourcing
+            introduced lead time that compressed the testing window for the
+            physical prototype.
+          </p>
+          <p>
+            Reflecting honestly on the team dynamic, I took on a significant
+            leadership role throughout the project, often more than just
+            "subsystem 4 lead". Teammates frequently came to me with questions
+            about their own subsystems, and I found myself often the only one
+            thinking through solutions across the whole system/other subsystems
+            rather than just my own scope. While I was glad to support the team,
+            in hindsight a more structured approach to distributing that
+            problem-solving responsibility would have benefited everyone's
+            development and reduced my slowly building cognitive load.
+          </p>
+          <p>
+            A broader team challenge was that integration thinking came too late
+            in the semester. Each subsystem was developed largely in isolation,
+            with the assumption that independently working components would
+            naturally connect. In practice, integration-readiness requires
+            deliberate design decisions made early - not just getting a
+            subsystem functional but consciously building the interfaces others
+            depend on to communicate with that subsystem. Starting integration
+            tests earlier would have surfaced incompatibilities while there was
+            still time to resolve them properly.
+          </p>
+          <p>
+            On a subsystem level, Subsystem 2 (Motion & Control) delivered solid
+            foundational work in providing a keyboard teleoperation script
+            grounded in good control theory that I was able to build on and
+            adapt for VR controller input and real hardware. That said, their
+            development seemed to plateau after the initial guidance I provided.
+            Aspects like collision detection were not implemented to the depth
+            the full integrated system required, which left gaps that became
+            apparent only during later testing.
+          </p>
+          <p>
+            Subsystem 3 (Interaction & Execution) produced a well-constructed VR
+            environment, and the core Unity world came together well. However,
+            their development remained largely self-contained, with limited
+            reach across subsystem boundaries. The most consequential gap was
+            around puzzle state communication; we had discussed a ROS-based
+            approach for passing puzzle states from the physical board into the
+            VR environment, but this wasn't implemented as agreed, instead they
+            chose to implement their own randomisation and solution generation
+            that directly replaced my Arduino-based generation. This ultimately
+            prevented us from fully synchronising the physical puzzle board's
+            solution generation with the VR clue system as it was too integrated
+            into their initial design and too late in the project timeline. More
+            consistent updates and communication on their end probably would
+            have addressed this gap sooner.
+          </p>
+          <p>
+            Subsystem 1 (Perception & Mapping) presented the most significant
+            integration challenge. The work progressed slowly relative to the
+            project timeline, and the focus remained predominantly on getting
+            the subsystem functional in isolation rather than designing it with
+            integration in mind. Because the perception layer underpins
+            calibration and object detection for the full system, delays here
+            had a compounding effect with other subsystems, including mine, not
+            able to complete end-to-end testing until those components were
+            ready, some of which, never got to that integration ready stage at
+            all.
+          </p>
+          <p>
+            Turning that lens on myself, I knew going into this project that
+            maintaining focus and accountability within this particular group
+            would be a challenge. We came in as friends with established social
+            dynamics, and I did not put the structures in place early enough to
+            shift those dynamics into a more disciplined working relationship.
+            That is something I own. I also made a deliberate call at the outset
+            to advocate for the XR-focused direction of this project, which
+            meant I took on the heaviest and most novel technical work in the
+            XR-ROS bridge, on the assumption that the remaining subsystems
+            (motion planning, perception, and VR design, all grounded in topics
+            we had previously studied) would be implemented to a high standard
+            with less oversight needed. That assumption did not fully hold, and
+            I should have checked in more actively/earlier rather than focusing
+            head-down on my own deliverables.
+          </p>
+          <p>
+            As a team, the core lesson we learnt is that integration cannot be a
+            phase at the end of a project but must be a conscious design
+            constraint from the beginning. Being "integration ready" does not
+            mean subsystem work on their own; it means the subsystem has been
+            built with other subsystem interfaces in mind. I felt relatively
+            well-positioned for integration given that the XR bridge operates
+            primarily through the ROS network, and even my puzzle board was
+            designed to communicate over ROS topics, but that readiness was not
+            mirrored across the team. Future projects would benefit from
+            explicit integration milestones earlier in the semester, agreed
+            interface contracts documented from week one, and a shared
+            understanding that a subsystem that cannot connect to the rest of
+            the system is ultimately incomplete, regardless of how well it
+            performs in isolation.
+          </p>
+          <h3>Final Word</h3>
+          <p>
+            I'm ultimately happy with my own learning throughout this project.
+            It introduced to me a variety new learning topics, namely Unity
+            environment development, teleoperation through a VR headset by
+            following hand movements, exploring the different movement
+            controllers on a UR3e robot and setting up different configurations
+            for testing purposes. I also delved deeper into the config files
+            around controlling a robot, learnt a new programming language (C#
+            for Unity scripts), and designed a fully randomised, seeded puzzle
+            board for robot interfacing. There will always be improvements to be
+            made, particularly when working on a team, but this project has
+            taught me a lot about integration readiness and preparation that I
+            look forward to taking into my next projects.
+          </p>
+        </details>
+      </section>
+    </div>
+  </body>
+  <script>
+    const MEDIA_ITEMS = [
+      {
+        type: "image",
+        src: "media/images/TestRun_RealRobot_PuzzleBoard_1.gif",
+      },
+      {
+        type: "video",
+        src: "media/videos/FinalDemoVid.mp4",
+        // title: "Landscape Video",
+        // caption: "Widescreen video example",
+      },
+      {
+        type: "video",
+        src: "media/videos/VR_RealRobot_Block_2.mp4",
+        // title: "Landscape — Forest",
+        // caption: "Another wide landscape",
+      },
+      {
+        type: "video",
+        src: "media/videos/RealRobot_Teleop1.mp4",
+      },
+      {
+        type: "image",
+        src: "media/images/UnityWorld_Robot.png",
+      },
+      {
+        type: "image",
+        src: "media/images/PuzzleBoard2.jpg",
+      },
+      {
+        type: "image",
+        src: "media/images/RS2_PuzzleBoard_Schematics.png",
+      },
+      {
+        type: "image",
+        src: "media/images/FullSystemSetup_1.jpg",
+        // title: "Landscape — Alpine Sunrise",
+        // caption: "16:9 landscape image example",
+      },
+      {
+        type: "image",
+        src: "media/images/FullSystemSetup_2_side.jpg",
+        // title: "Portrait — Cat",
+        // caption: "2:3 portrait image example",
+      },
+      {
+        type: "image",
+        src: "media/images/FullSystemSetup_3.png",
+        // title: "Square — Dog",
+        // caption: "1:1 square image example",
+      },
+    ];
+    // Intersection Observer for section animations
+    const sections = document.querySelectorAll(".content-section");
+    const navDots = document.querySelectorAll(".nav-dot");
+    const floatingNav = document.getElementById("floatingNav");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+
+            // Update navigation
+            const sectionIndex = parseInt(entry.target.id.split("-")[1]);
+            navDots.forEach((dot, index) => {
+              dot.classList.toggle("active", index === sectionIndex);
+            });
+          }
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    // Show floating navigation after hero
+    // window.addEventListener("scroll", () => {
+    //   const heroHeight = document.querySelector(".hero").offsetHeight;
+    //   floatingNav.classList.toggle("visible", window.scrollY > heroHeight);
+    // });
+
+    // // Navigation dots functionality
+    // navDots.forEach((dot, index) => {
+    //   dot.addEventListener("click", () => {
+    //     document.getElementById(`section-${index}`).scrollIntoView({
+    //       behavior: "smooth",
+    //     });
+    //   });
+    // });
+
+    function scrollToContent() {
+      document.getElementById("section-0").scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+
+    // Add subtle parallax effect to hero
+    window.addEventListener("scroll", () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector(".hero");
+      hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+    });
+    (function () {
+      "use strict";
+
+      const items = MEDIA_ITEMS;
+      const track = document.getElementById("mcTrack");
+      const outer = document.getElementById("mcTrackOuter");
+      const dotsEl = document.getElementById("mcDots");
+      const thumbsEl = document.getElementById("mcThumbs");
+      const counter = document.getElementById("mcCounter");
+
+      let current = 0;
+      let animating = false;
+
+      /* ─── Detect orientation label ─── */
+      function orientLabel(el) {
+        const w = el.naturalWidth || el.videoWidth || el.offsetWidth;
+        const h = el.naturalHeight || el.videoHeight || el.offsetHeight;
+        if (!w || !h) return null;
+        const r = w / h;
+        if (r > 1.2) return "Landscape";
+        if (r < 0.85) return "Portrait";
+        return "Square";
+      }
+
+      /* ─── Set outer height to match current slide's media ─── */
+      function syncHeight(slideEl) {
+        const media = slideEl.querySelector("img, video");
+        if (!media) return;
+
+        function apply() {
+          const h = media.offsetHeight || media.getBoundingClientRect().height;
+          if (h > 0) outer.style.height = h + "px";
+        }
+
+        // Try immediately, fallback on load
+        if (
+          (media.tagName === "IMG" && media.complete) ||
+          (media.tagName === "VIDEO" && media.readyState >= 1)
+        ) {
+          apply();
+        } else {
+          const ev = media.tagName === "IMG" ? "load" : "loadedmetadata";
+          media.addEventListener(ev, apply, { once: true });
+        }
+      }
+
+      /* ─── Build slides ─── */
+      items.forEach((item, i) => {
+        const slide = document.createElement("div");
+        slide.className = "mc-slide";
+        slide.setAttribute("role", "listitem");
+
+        // Badge (orientation label added after media loads)
+        const badge = document.createElement("div");
+        badge.className = "mc-badge";
+        badge.style.opacity = "0";
+
+        let media;
+        if (item.type === "video") {
+          media = document.createElement("video");
+          media.src = item.src;
+          media.muted = true;
+          media.loop = true;
+          media.playsInline = true;
+          media.preload = "metadata";
+          media.addEventListener("loadedmetadata", () => {
+            const lbl = orientLabel(media);
+            if (lbl) {
+              badge.textContent = lbl;
+              badge.style.opacity = "1";
+            }
+            if (i === current) syncHeight(slide);
+          });
+        } else {
+          media = document.createElement("img");
+          media.src = item.src;
+          media.alt = item.title || `Slide ${i + 1}`;
+          media.loading = i === 0 ? "eager" : "lazy";
+          media.addEventListener("load", () => {
+            const lbl = orientLabel(media);
+            if (lbl) {
+              badge.textContent = lbl;
+              badge.style.opacity = "1";
+            }
+            if (i === current) syncHeight(slide);
+          });
+        }
+
+        slide.appendChild(media);
+        slide.appendChild(badge);
+
+        if (item.title || item.caption) {
+          const cap = document.createElement("div");
+          cap.className = "mc-caption";
+          cap.innerHTML =
+            (item.title ? `<h3>${item.title}</h3>` : "") +
+            (item.caption ? `<p>${item.caption}</p>` : "");
+          slide.appendChild(cap);
+        }
+
+        track.appendChild(slide);
+      });
+
+      /* ─── Build dots ─── */
+      items.forEach((_, i) => {
+        const d = document.createElement("button");
+        d.className = "mc-dot" + (i === 0 ? " active" : "");
+        d.setAttribute("role", "tab");
+        d.setAttribute("aria-label", `Slide ${i + 1}`);
+        d.addEventListener("click", () => goTo(i));
+        dotsEl.appendChild(d);
+      });
+
+      /* ─── Build thumbnails ─── */
+      items.forEach((item, i) => {
+        const th = document.createElement("div");
+        th.className = "mc-thumb" + (i === 0 ? " active" : "");
+        th.title = item.title || `Slide ${i + 1}`;
+
+        let tm;
+        if (item.type === "video") {
+          tm = document.createElement("video");
+          tm.src = item.src;
+          tm.muted = true;
+          tm.preload = "metadata";
+          const play = document.createElement("div");
+          play.className = "mc-thumb-play";
+          play.innerHTML = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+          th.appendChild(play);
+        } else {
+          tm = document.createElement("img");
+          tm.src = item.src;
+          tm.alt = "";
+          tm.loading = "lazy";
+        }
+
+        th.insertBefore(tm, th.firstChild);
+        th.addEventListener("click", () => goTo(i));
+        thumbsEl.appendChild(th);
+      });
+
+      /* ─── Navigate ─── */
+      function goTo(idx) {
+        if (animating || idx === current) return;
+        animating = true;
+
+        const oldSlide = track.children[current];
+        const oldVid = oldSlide.querySelector("video");
+        if (oldVid) oldVid.pause();
+
+        current = ((idx % items.length) + items.length) % items.length;
+
+        track.style.transform = `translateX(-${current * 100}%)`;
+
+        // Height transition to new slide
+        syncHeight(track.children[current]);
+
+        // Update dots
+        dotsEl
+          .querySelectorAll(".mc-dot")
+          .forEach((d, i) => d.classList.toggle("active", i === current));
+
+        // Update thumbs
+        thumbsEl.querySelectorAll(".mc-thumb").forEach((t, i) => {
+          t.classList.toggle("active", i === current);
+          if (i === current)
+            t.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+              inline: "center",
+            });
+        });
+
+        counter.textContent = `${current + 1} / ${items.length}`;
+
+        const newVid = track.children[current].querySelector("video");
+        if (newVid) newVid.play().catch(() => {});
+
+        setTimeout(() => {
+          animating = false;
+        }, 500);
+      }
+
+      document
+        .getElementById("mcPrev")
+        .addEventListener("click", () => goTo(current - 1));
+      document
+        .getElementById("mcNext")
+        .addEventListener("click", () => goTo(current + 1));
+
+      // Keyboard
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goTo(current - 1);
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goTo(current + 1);
+        }
+      });
+
+      // Scroll wheel
+      let wheelCooldown = false;
+      outer.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          if (wheelCooldown) return;
+          wheelCooldown = true;
+          goTo(e.deltaY > 0 ? current + 1 : current - 1);
+          setTimeout(() => {
+            wheelCooldown = false;
+          }, 620);
+        },
+        { passive: false },
+      );
+
+      // Swipe
+      let tx = 0;
+      outer.addEventListener(
+        "touchstart",
+        (e) => {
+          tx = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      outer.addEventListener("touchend", (e) => {
+        const dx = tx - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 40) goTo(dx > 0 ? current + 1 : current - 1);
+      });
+
+      // Window resize → re-sync height
+      window.addEventListener("resize", () =>
+        syncHeight(track.children[current]),
+      );
+
+      // Init first video + height
+      const firstVid = track.children[0]?.querySelector("video");
+      if (firstVid) firstVid.play().catch(() => {});
+      syncHeight(track.children[0]);
+    })();
+  </script>
+</html>
